@@ -9,6 +9,8 @@ import app from './app';
 import { buildContainer } from './container';
 import { errorHandler } from './middlewares/errorHandler';
 import { env } from './env';
+import { toNodeHandler } from 'better-auth/node';
+import { auth } from './auth';
 
 async function bootstrap(): Promise<void> {
   // Global Middlewares
@@ -41,6 +43,9 @@ async function bootstrap(): Promise<void> {
       status: 'UP',
     });
   });
+
+  // BetterAuth Routes
+  app.all("/api/auth/*", toNodeHandler(auth));
 
   // Custom Middlewares
   app.use(errorHandler);

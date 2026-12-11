@@ -7,6 +7,11 @@ export const env = {
     port: Number(process.env.PORT ?? 3000),
     name: required('APP_NAME'),
   },
+
+  database: {
+    url:  required('DATABASE_URL'),
+  },
+
 };
 
 function required(name: string): string {

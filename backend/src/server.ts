@@ -45,7 +45,7 @@ async function bootstrap(): Promise<void> {
   });
 
   // BetterAuth Routes
-  app.all("/api/auth/*", toNodeHandler(auth));
+  app.all('/api/auth/{*any}', toNodeHandler(auth));
 
   // Custom Middlewares
   app.use(errorHandler);
